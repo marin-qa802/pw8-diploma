@@ -1,3 +1,4 @@
+/* global console, setTimeout -- используется в Node.js */
 export class AppApi {
   static _cachedToken = null;
 
@@ -71,3 +72,4 @@ export class AppApi {
     return this.request.delete(`/api/v1/tasks/${taskId}`, { headers: this.headers() });
   }
 }
+
