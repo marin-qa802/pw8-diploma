@@ -51,12 +51,11 @@ npx playwright test tests/ui
 npx playwright test tests/api
 
 ### Посмотреть Playwright HTML-отчет
-npx allure generate allure-results --clean -o allure-report
-npx allure open allure-report
+npx playwright show-report
 
 ### Сгенерировать и открыть Allure Report локально
+npx allure generate allure-results --clean -o allure-report
 npx allure open allure-report
-
 
 ## 📊 Отчетность и CI/CD
 
