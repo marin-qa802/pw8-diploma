@@ -38,21 +38,22 @@
 - `src/services/` — API-клиент
 - `.github/workflows/tests.yml` — CI: прогон, отправка в Allure TestOps, уведомление в Telegram
 
+
 ## 🏃‍♂️ Команды запуска
 
-# Запустить все тесты (UI + API)
+**Запустить все тесты (UI + API):**
 npx playwright test
 
-# Запустить только UI тесты
+**Запустить только UI тесты**
 npx playwright test tests/ui
 
-# Запустить только API тесты
+**Запустить только API тесты**
 npx playwright test tests/api
 
-# Посмотреть Playwright HTML-отчет
+**Посмотреть Playwright HTML-отчет**
 npx playwright show-report
 
-# Сгенерировать и открыть Allure Report локально
+**Сгенерировать и открыть Allure Report локально**
 npx allure open allure-report
 
 
