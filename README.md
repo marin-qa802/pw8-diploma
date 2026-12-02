@@ -40,22 +40,22 @@
 
 
 ## 🏃‍♂️ Команды запуска
-
+```bash
 ### Запустить все тесты (UI + API):
-npx playwright test
+`npx playwright test`
 
 ### Запустить только UI тесты
-npx playwright test tests/ui
+ `npx playwright test tests/ui`
 
 ### Запустить только API тесты
-npx playwright test tests/api
+`npx playwright test tests/api`
 
 ### Посмотреть Playwright HTML-отчет
-npx playwright show-report
+`npx playwright show-report`
 
 ### Сгенерировать и открыть Allure Report локально
-npx allure generate allure-results --clean -o allure-report
-npx allure open allure-report
+`npx allure generate allure-results --clean -o allure-report` 
+`npx allure open allure-report`
 
 ## 📊 Отчетность и CI/CD
 
