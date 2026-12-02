@@ -39,7 +39,7 @@
 - `.github/workflows/tests.yml` — CI: прогон, отправка в Allure TestOps, уведомление в Telegram
 
 ## 🏃‍♂️ Команды запуска
-bash
+
 # Запустить все тесты (UI + API)
 npx playwright test
 
