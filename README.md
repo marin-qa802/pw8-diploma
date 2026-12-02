@@ -8,7 +8,7 @@
 * Allure Reporter + Allure TestOps
 * GitHub Actions (CI/CD)
 
-## Установка и запуск
+## 🚀 Установка и запуск
 
 1. Клонируйте репозиторий:
    `git clone https://github.com/marin-qa802/pw8-diploma.git`
@@ -28,7 +28,7 @@
     ```
 
 
-## Структура проекта
+## 📁 Структура проекта
 
 - `tests/ui/`, `tests/api/` — тесты (5 UI + 5 API + 1 Setup)
 - `src/pages/` — Page Object'ы
@@ -38,9 +38,25 @@
 - `src/services/` — API-клиент
 - `.github/workflows/tests.yml` — CI: прогон, отправка в Allure TestOps, уведомление в Telegram
 
+## 🏃‍♂️ Команды запуска
+bash
+# Запустить все тесты (UI + API)
+npx playwright test
+
+# Запустить только UI тесты
+npx playwright test tests/ui
+
+# Запустить только API тесты
+npx playwright test tests/api
+
+# Посмотреть Playwright HTML-отчет
+npx playwright show-report
+
+# Сгенерировать и открыть Allure Report локально
+npx allure open allure-report
 
 
-## Отчетность и CI/CD
+## 📊 Отчетность и CI/CD
 
 В проекте настроен CI/CD через GitHub Actions. После каждого пуша
 запускаются все 11 тестов, результаты загружаются в Allure TestOps,
