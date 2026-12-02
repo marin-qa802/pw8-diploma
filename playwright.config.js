@@ -9,6 +9,7 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: false, // Лучше false для стабильности
   forbidOnly: !!process.env.CI,
+    // Запускаем в 1 поток, чтобы избежать Rate Limit (429) на Vikunja при параллельном логине
   retries: process.env.CI ? 2 : 1,
   workers: 1,
   timeout: process.env.CI ? 90_000 : 60_000,
