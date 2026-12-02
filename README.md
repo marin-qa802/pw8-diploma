@@ -30,7 +30,7 @@
 
 ## Структура проекта
 
-- `tests/ui/`, `tests/api/` — тесты (6 UI + 5 API)
+- `tests/ui/`, `tests/api/` — тесты (5 UI + 5 API + 1 Setup)
 - `src/pages/` — Page Object'ы
 - `src/facade/` — фасад, тесты получают его из фикстуры
 - `src/builders/` — билдеры тестовых данных (faker только здесь)

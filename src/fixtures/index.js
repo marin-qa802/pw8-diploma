@@ -1,4 +1,3 @@
-
 import { test as base, expect } from '@playwright/test';
 import { App } from '../facade/App.js';
 import { AppApi } from '../services/api.js';
@@ -9,6 +8,7 @@ export const test = base.extend({
     await use(new App(page));
   },
 
+  // API клиент
   api: async ({ playwright }, use) => {
     const request = await playwright.request.newContext({
       baseURL: process.env.BASE_URL || 'https://try.vikunja.io',
@@ -16,12 +16,16 @@ export const test = base.extend({
 
     const apiService = new AppApi(request);
 
-    // креды берём из creds.js — setup уже создал живого пользователя
+    // креды из creds.js
     const { username, password } = getCreds();
     await apiService.login({ username, password });
 
     await use(apiService);
     await request.dispose();
+  },
+
+  authPage: async ({ page }, use) => {
+    await use(new App(page));
   },
 });
 
