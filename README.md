@@ -8,7 +8,7 @@
 * Allure Reporter + Allure TestOps
 * GitHub Actions (CI/CD)
 
-## Установка и запуск
+## 🚀 Установка и запуск
 
 1. Клонируйте репозиторий:
    `git clone https://github.com/marin-qa802/pw8-diploma.git`
@@ -28,7 +28,7 @@
     ```
 
 
-## Структура проекта
+## 📁 Структура проекта
 
 - `tests/ui/`, `tests/api/` — тесты (5 UI + 5 API + 1 Setup)
 - `src/pages/` — Page Object'ы
@@ -39,24 +39,49 @@
 - `.github/workflows/tests.yml` — CI: прогон, отправка в Allure TestOps, уведомление в Telegram
 
 
+## 🏃‍♂️ Команды запуска
 
-## Отчетность и CI/CD
+**Запустить все тесты (UI + API):**
+```bash
+npx playwright test
+```
+### Запустить только UI тесты
+```bash
+ npx playwright test tests/ui
+```
+### Запустить только API тесты
+```bash
+npx playwright test tests/api
+```
+### Посмотреть Playwright HTML-отчет
+```bash
+npx playwright show-report
+```
+### Сгенерировать и открыть Allure Report локально
+```bash
+npx allure generate allure-results --clean -o allure-report 
+npx allure open allure-report
+```
+
+## 📊 Отчетность и CI/CD
 
 В проекте настроен CI/CD через GitHub Actions. После каждого пуша
 запускаются все 11 тестов, результаты загружаются в Allure TestOps,
 а бот присылает уведомление о статусе прогона в Telegram.
 
 ### Прогон в GitHub Actions
-![GitHub Actions](screenshots/github-actions.jpg)
+<img src="screenshots/github-actions.jpg" alt="GitHub Actions" width="800">
 
 ### Локальный Allure Report
-![Allure Report](screenshots/allure-report.jpg)
+<img src="screenshots/allure-report.jpg" alt="Allure Report" width="800">
 
 ### Запуск в Allure TestOps
-![Allure TestOps](screenshots/testops-launch.jpg)
+<img src="screenshots/testops-launch.jpg" alt="Allure TestOps" width="800">
 
 ### Уведомление в Telegram
-![Telegram Notification](screenshots/telegram.jpg)
+<img src="screenshots/telegram.jpg" alt="Telegram Notification" width="400">
 
 ### Playwright HTML-отчёт
-![Playwright Report](screenshots/playwright-report.jpg)
+<img src="screenshots/playwright-report.jpg" alt="Playwright Report" width="800">
+
+
