@@ -70,16 +70,18 @@ npx allure open allure-report
 а бот присылает уведомление о статусе прогона в Telegram.
 
 ### Прогон в GitHub Actions
-![GitHub Actions](screenshots/github-actions.jpg)
+<img src="screenshots/github-actions.jpg" alt="GitHub Actions" width="800">
 
 ### Локальный Allure Report
-![Allure Report](screenshots/allure-report.jpg)
+<img src="screenshots/allure-report.jpg" alt="Allure Report" width="800">
 
 ### Запуск в Allure TestOps
-![Allure TestOps](screenshots/testops-launch.jpg)
+<img src="screenshots/testops-launch.jpg" alt="Allure TestOps" width="800">
 
 ### Уведомление в Telegram
-![Telegram Notification](screenshots/telegram.jpg)
+<img src="screenshots/telegram.jpg" alt="Telegram Notification" width="400">
 
 ### Playwright HTML-отчёт
-![Playwright Report](screenshots/playwright-report.jpg)
+<img src="screenshots/playwright-report.jpg" alt="Playwright Report" width="800">
+
+
