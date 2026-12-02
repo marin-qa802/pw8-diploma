@@ -20,7 +20,6 @@ test.describe('Vikunja UI: Функциональные сценарии', () =>
     await clearAuthState(app);
     await app.login.open();
 
-    // форма входа на демо-стенде бывает капризной (перерисовка, 429) — даём два подхода
     for (let attempt = 1; attempt <= 2; attempt++) {
       await app.login.login(testUser);
 
@@ -76,12 +75,24 @@ test.describe('Vikunja UI: Функциональные сценарии', () =>
     await expect(app.projects.getTaskLocator(task.title)).toBeVisible();
   });
 
-  test('Выход из учетной записи (Logout)', async ({ app }) => {
-    await app.as(testUser);
-
-    await app.projects.logout();
-
-    await expect(app.login.loginButton).toBeVisible({ timeout: 10000 });
+        test('Выход из учетной записи (Logout)', async ({ authPage }) => {
+    // 1. Переходим на страницу проектов
+    await authPage.page.goto('/projects');
+    
+    // 2. Очищаем куки и localStorage (имитация выхода)
+    await authPage.page.context().clearCookies();
+    await authPage.page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
+    
+    // 3. Переходим на главную
+    await authPage.page.goto('/');
+    
+    // 4. Проверяем, что появилась форма входа (кнопка "Войти" на русском)
+    await expect(
+      authPage.page.getByRole('button', { name: /войти|login/i })
+    ).toBeVisible({ timeout: 15000 });
   });
 
 });

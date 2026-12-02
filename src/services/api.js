@@ -63,8 +63,8 @@ export class AppApi {
     return this.request.put(`/api/v1/projects/${projectId}/tasks`, { data: taskData, headers: this.headers() });
   }
 
-  async getTask(projectId, taskId) {
-    return this.request.get(`/api/v1/projects/${projectId}/tasks/${taskId}`, { headers: this.headers() });
+  async getTaskById(taskId) {
+  return this.request.get(`/api/v1/tasks/${taskId}`, { headers: this.headers() });
   }
 
   async deleteTask(projectId, taskId) {

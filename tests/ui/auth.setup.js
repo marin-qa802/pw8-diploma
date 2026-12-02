@@ -6,7 +6,7 @@ setup('authenticate', async ({ app }) => {
   await ensureUser(process.env.BASE_URL);
   const { username, password } = getCreds();
 
-  // 2) логинимся через API — надёжнее формы, и без риска словить 429 на UI-клике
+  // 2) логинимся через API
   const resp = await app.page.request.post('/api/v1/login', {
     data: { username, password },
   });

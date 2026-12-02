@@ -24,10 +24,17 @@ function readStored() {
 
 function freshUser() {
   const id = Date.now().toString(36) + Math.floor(Math.random() * 10000);
+  
+  // Берем пароль из .env. Если его там нет — падаем с ошибкой.
+  const password = process.env.VIKUNJA_FRESH_PASSWORD;
+  if (!password) {
+    throw new Error('CRITICAL: VIKUNJA_FRESH_PASSWORD is not set in .env. Please set it to a secure password.');
+  }
+
   return {
     username: `qa_${id}`,
     email: `qa_${id}@example.com`,
-    password: process.env.VIKUNJA_FRESH_PASSWORD || 'Aa123456!',
+    password: password, 
   };
 }
 
@@ -45,7 +52,7 @@ async function tryLogin(baseURL, creds) {
 }
 
 export async function ensureUser(baseURL) {
-  // 1) пробуем существующие креды — вдруг ещё живы
+  // 1) пробуем существующие креды 
   const stored = readStored();
   if (stored) {
     for (let attempt = 1; attempt <= 3; attempt++) {
