@@ -1,4 +1,3 @@
-/* global console, setTimeout -- используется в Node.js */
 export class AppApi {
   static _cachedToken = null;
 
