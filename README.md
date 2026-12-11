@@ -30,7 +30,7 @@
 
 ## 📁 Структура проекта
 
-- `tests/ui/`, `tests/api/` — тесты (5 UI + 5 API + 1 Setup)
+- `tests/ui/`, `tests/api/` — тесты (5 UI + 5 API + 1 Setup + 1 негативный API)
 - `src/pages/` — Page Object'ы
 - `src/facade/` — фасад, тесты получают его из фикстуры
 - `src/builders/` — билдеры тестовых данных (faker только здесь)
@@ -66,7 +66,7 @@ npx allure open allure-report
 ## 📊 Отчетность и CI/CD
 
 В проекте настроен CI/CD через GitHub Actions. После каждого пуша
-запускаются все 11 тестов, результаты загружаются в Allure TestOps,
+запускаются все 12 тестов, результаты загружаются в Allure TestOps,
 а бот присылает уведомление о статусе прогона в Telegram.
 
 ### Прогон в GitHub Actions

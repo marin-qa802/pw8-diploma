@@ -81,4 +81,8 @@ test.describe('Vikunja API', () => {
     const updated = await updateRes.json();
     expect(updated.title).toBe(newTitle); // <--- Сравниваем с данными из билдера
   });
+
+    test('Создание проекта без названия (422)', async ({ api }) => {
+    const response = await api.createProject({});
+    expect([400, 412, 422]).toContain(response.status());  });
 });
