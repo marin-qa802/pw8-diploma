@@ -1,23 +1,22 @@
 # Playwright
 node_modules/
-test-results/                  # Скриншоты и трейсы упавших тестов
-playwright-report/             # HTML-отчет Playwright
-blob-report/                   # Промежуточные файлы отчетов
-playwright/.cache/             # Кэш браузеров
-playwright/.auth/              # Токены авторизации (секретно!)
-tests/extended.spec.js-snapshots # Эталонные скриншоты
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
 
 # Allure
-allure-results/                # "Сырые" данные тестов (JSON)
-allure-report/                 # HTML-отчет Allure
-.allure                        # Служебные файлы
+allure-results/
+allure-report/
 
 # Env
-.env                           # Реальные пароли (секретно!)
-.env.*                         # Любые вариации (.env.local и т.д.)
-!.env.example                  # Шаблон без паролей (РАЗРЕШЕН к пушу)
-# Секреты авторизации
-.auth/
-creds.json
-# Coverage (старые записи с токенами)
-coverage-output/               # Отчеты о покрытии кода
+.env
+.env.*
+!.env.example
+
+# Coverage
+coverage-output/
+
+# OS
+.DS_Store
