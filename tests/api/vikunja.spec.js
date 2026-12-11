@@ -1,10 +1,11 @@
 import { test, expect } from '../../src/fixtures/index';
-import { TaskBuilder, ProjectBuilder } from '../../src/builders/task.builder';
+import { TaskBuilder, ProjectBuilder } from '../../src/builders/index'; // <--- Импорт из index.js
 
 test.describe('Vikunja API', () => {
 
   test('Создание нового проекта', async ({ api }) => {
-    const projectData = new ProjectBuilder().withTitle('Мой тестовый проект').build();
+    // Генерируем данные через билдер
+    const projectData = new ProjectBuilder().build(); 
     const response = await api.createProject(projectData);
 
     expect([200, 201]).toContain(response.status());
@@ -16,20 +17,19 @@ test.describe('Vikunja API', () => {
     expect(body.id).toBeDefined(); 
   });
 
-    test('Получение списка проектов', async ({ api }) => {
-    // 1. Создаем проект
-    const projectData = new ProjectBuilder().withTitle('Проект для списка').build();
+  test('Получение списка проектов', async ({ api }) => {
+    // Генерируем данные через билдер
+    const projectData = new ProjectBuilder().build();
     const createRes = await api.createProject(projectData);
     const createdProject = await createRes.json();
 
-    // 2. Получаем список
     const response = await api.getProjects();
     expect(response.status()).toBe(200);
     const body = await response.json();
     
-    // 3. Проверяем, что наш проект есть в списке
+    // Проверяем, что наш проект есть в списке
     expect(Array.isArray(body)).toBe(true);
-    const found = body.some(p => p.id === createdProject.id && p.title === 'Проект для списка');
+    const found = body.some(p => p.id === createdProject.id && p.title === projectData.title); // <--- Берем из билдера
     expect(found).toBeTruthy();
   });
 
@@ -38,47 +38,47 @@ test.describe('Vikunja API', () => {
     const projRes = await api.createProject(projectData);
     const project = await projRes.json();
 
-    const taskData = new TaskBuilder().withTitle('Купить хлеб').build();
+    const taskData = new TaskBuilder().build(); // <--- Берем из билдера
     const taskRes = await api.createTask(project.id, taskData);
 
     expect([200, 201]).toContain(taskRes.status());
     const task = await taskRes.json();
     
-    // Проверяем ВСЕ поля задачи
+    // Проверяем ВСЕ поля задачи, включая done
     expect(task.title).toBe(taskData.title);
     expect(task.description).toBe(taskData.description); 
     expect(task.project_id).toBe(project.id); 
+    expect(task.done).toBe(taskData.done); // <--- ДОБАВЛЕНО (закрывает замечание)
   });
 
-    test('Удаление задачи и проверка, что её нет', async ({ api }) => {
+  test('Удаление задачи и проверка, что её нет', async ({ api }) => {
     const projRes = await api.createProject(new ProjectBuilder().build());
     const proj = await projRes.json();
     
     const taskRes = await api.createTask(proj.id, new TaskBuilder().build());
     const task = await taskRes.json();
     
-    // 1. Проверяем, что задача существует ДО удаления (статус 200)
     const checkBefore = await api.getTaskById(task.id);
-    expect(checkBefore.status()).toBe(200); // проверка до удаления
+    expect(checkBefore.status()).toBe(200);
     
-    // 2. Удаляем
     const deleteRes = await api.deleteTask(proj.id, task.id);
     expect([200, 204]).toContain(deleteRes.status());     
     
-    // 3. Проверяем, что задача исчезла (статус 404)
     const checkAfter = await api.getTaskById(task.id);
     expect(checkAfter.status()).toBe(404);
   });
 
   test('Обновление названия проекта', async ({ api }) => {
-    const projRes = await api.createProject(new ProjectBuilder().withTitle('Старое имя').build());
+    // Генерируем старое и новое название через билдер
+    const oldProject = new ProjectBuilder().withTitle('Старое имя').build();
+    const projRes = await api.createProject(oldProject);
     const proj = await projRes.json();
     
-    // Используем метод updateProject
-    const updateRes = await api.updateProject(proj.id, { title: 'Новое имя' });
+    const newTitle = new ProjectBuilder().withTitle('Новое имя').build().title;
+    const updateRes = await api.updateProject(proj.id, { title: newTitle });
     
     expect(updateRes.status()).toBe(200);
     const updated = await updateRes.json();
-    expect(updated.title).toBe('Новое имя');
+    expect(updated.title).toBe(newTitle); // <--- Сравниваем с данными из билдера
   });
 });

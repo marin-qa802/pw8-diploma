@@ -1,37 +1,31 @@
 export class LoginPage {
   constructor(page) {
     this.page = page;
-    this.emailInput = page.getByRole('textbox', { name: 'Имя пользователя или Email' });
-    this.passwordInput = page.getByRole('textbox', { name: 'Пароль' });
-    this.loginButton = page.getByRole('button', { name: 'Войти' });
-    this.errorMessage = page.getByRole('alert');
-
+    // Более надежный локатор: ищем поле по id="username"
+    this.emailInput = page.locator('#username');
+    this.passwordInput = page.locator('input[type="password"]');
+    this.loginButton = page.getByRole('button', { name: /войти|login/i });
+    this.errorMessage = page.getByText(/неверное имя|wrong username|invalid|ошибка/i).first();
   }
 
-    async open() {
+  async open() {
+    // Переходим напрямую на страницу логина
     await this.page.goto('/login');
-    // прелоадер Vikunja перекрывает клики — ждём, пока он исчезнет
-    const loading = this.page.locator('.vikunja-loading');
-    await loading.waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
+    // Ждем, пока поле логина точно появится и станет доступным
+    await this.emailInput.waitFor({ state: 'visible', timeout: 20000 });
+    // Даем Vikunja время на полную загрузку
+    await this.page.waitForLoadState('networkidle');
   }
 
-
-    async login(user) {
-    const email = user.email ?? user.username;
-
-    // Vikunja перерисовывает форму после ввода логина — поле может «отвязаться»,
-    // поэтому заполняем оба поля с повторами
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      try {
-        await this.emailInput.fill(email, { timeout: 5000 });
-        await this.passwordInput.fill(user.password, { timeout: 5000 });
-        break;
-      } catch (err) {
-        if (attempt === 3) throw err;
-      }
+  async login(user) {
+    // Если мы не на странице логина — открываем её
+    if (!this.page.url().includes('/login')) {
+      await this.open();
     }
-
+    
+    // Вводим логин и пароль (без лишних циклов, чтобы не было ошибок)
+    await this.emailInput.fill(user.username);
+    await this.passwordInput.fill(user.password);
     await this.loginButton.click();
   }
-
 }

@@ -10,18 +10,26 @@ export class ProjectsPage {
     await this.page.goto('/projects');
   }
 
-  async createProject(name) {
-    await this.page.getByRole('link', { name: 'Проекты' }).click();
-    await this.page.getByRole('link', { name: 'Создать проект' }).click();
+  // Переход на страницу проектов напрямую по URL (надежнее, чем клик по ссылке)
+  async openProjects() {
+    await this.page.goto('/projects');
+    await this.page.waitForLoadState('networkidle');
+  }
 
+  async createProject(name) {
+    // 1. Переходим на страницу создания проекта напрямую по URL
+    await this.page.goto('/projects/new');
+    
+    // 2. Ждем появления поля ввода названия
     const nameInput = this.page.getByRole('textbox', { name: 'Название' });
-    await nameInput.waitFor({ state: 'visible', timeout: 15000 });
+    await nameInput.waitFor({ state: 'visible', timeout: 20000 });
     await nameInput.fill(name);
 
-    await Promise.all([
-      this.page.waitForURL(/\/projects\/\d+/, { timeout: 15000 }),
-      this.page.getByRole('button', { name: 'Создать' }).click(),
-    ]);
+    // 3. Нажимаем кнопку "Создать"
+    await this.page.getByRole('button', { name: 'Создать' }).click();
+    
+    // 4. Ждем, пока Vikunja сохранит проект (редирект на страницу проекта)
+    await this.page.waitForURL(/\/projects\/\d+/, { timeout: 20000 });
   }
 
   async createTask(taskName) {
@@ -52,5 +60,13 @@ export class ProjectsPage {
 
   async openProject(projectName) {
     await this.page.getByText(projectName).first().click();
+  }
+
+  async logout() {
+    const userMenu = this.page.locator('header button').last();
+    await userMenu.click({ timeout: 15000 });
+    const logoutButton = this.page.getByText(/log out|logout|выйти/i).first();
+    await logoutButton.waitFor({ state: 'visible', timeout: 10000 });
+    await logoutButton.click();
   }
 }

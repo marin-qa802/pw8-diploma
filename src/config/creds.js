@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const CREDS_FILE = path.resolve(process.cwd(), '.auth', 'creds.json');
+const CREDS_FILE = path.resolve(process.cwd(), 'playwright', '.auth', 'creds.json');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function readStored() {

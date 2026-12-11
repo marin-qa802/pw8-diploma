@@ -1,98 +1,45 @@
 import { test, expect } from '../../src/fixtures/index.js';
-import { ProjectBuilder, TaskBuilder } from '../../src/builders/task.builder.js';
+import { ProjectBuilder, TaskBuilder } from '../../src/builders/index.js';
 import { getCreds } from '../../src/config/creds.js';
 
 const testUser = getCreds();
 
-// очищает сессию, чтобы снова увидеть форму логина
-async function clearAuthState(app) {
-  await app.page.goto('/');
-  await app.page.context().clearCookies();
-  await app.page.evaluate(() => {
-    window.localStorage.clear();
-    window.sessionStorage.clear();
-  });
-}
-
 test.describe('Vikunja UI: Функциональные сценарии', () => {
 
-    test('Успешная авторизация пользователя', async ({ app }) => {
-    await clearAuthState(app);
-    await app.login.open();
-
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      await app.login.login(testUser);
-
-      const gotToken = await app.page
-        .waitForFunction(
-          () => Boolean(window.localStorage.getItem('token')),
-          null,
-          { timeout: 15000 },
-        )
-        .then(() => true)
-        .catch(() => false);
-
-      if (gotToken) break;
-    }
-
-    await expect
-      .poll(() => app.page.evaluate(() => window.localStorage.getItem('token')))
-      .toBeTruthy();
+  // 1. Успешная авторизация (guestPage — чистый контекст)
+  test('Успешная авторизация пользователя', async ({ guestPage }) => {
+    await guestPage.login.open();
+    await guestPage.login.login(testUser);
+    await expect.poll(() => guestPage.page.evaluate(() => window.localStorage.getItem('token'))).toBeTruthy();
   });
 
-  test('Ошибка при вводе неверного пароля', async ({ app }) => {
-    const invalidCredentials = {
-      email: process.env.VIKUNJA_USER,
-      password: 'WrongPassword123!',
-    };
-
-    await clearAuthState(app);
-
-    await app.login.open();
-    await app.login.login(invalidCredentials);
-
-    await expect(app.login.errorMessage).toBeVisible();
+  // 2. Ошибка при неверном пароле (guestPage)
+  test('Ошибка при вводе неверного пароля', async ({ guestPage }) => {
+    await guestPage.login.open();
+    await guestPage.login.login({ username: testUser.username, password: 'WrongPassword123!' });
+    await expect(guestPage.login.errorMessage).toBeVisible();
   });
 
-  test('Создание нового проекта через UI', async ({ app }) => {
-    await app.as(testUser);
-
+      test('Создание нового проекта через UI', async ({ authPage }) => {
     const project = new ProjectBuilder().build();
-    await app.projects.createProject(project.title);
-
-    await expect(app.projects.getProjectLocator(project.title)).toBeVisible();
+    await authPage.projects.createProject(project.title);
+    await expect(authPage.projects.getProjectLocator(project.title)).toBeVisible({ timeout: 15000 });
   });
 
-  test('Создание задачи внутри проекта', async ({ app }) => {
-    await app.as(testUser);
-
+  test('Создание задачи внутри проекта', async ({ authPage }) => {
     const project = new ProjectBuilder().build();
-    await app.projects.createProject(project.title);
-
+    await authPage.projects.createProject(project.title);
+    
     const task = new TaskBuilder().build();
-    await app.projects.createTask(task.title);
-
-    await expect(app.projects.getTaskLocator(task.title)).toBeVisible();
+    await authPage.projects.createTask(task.title);
+    await expect(authPage.projects.getTaskLocator(task.title)).toBeVisible({ timeout: 15000 });
   });
 
-        test('Выход из учетной записи (Logout)', async ({ authPage }) => {
-    // 1. Переходим на страницу проектов
+  // 5. Logout (authPage)
+  test('Выход из учетной записи (Logout)', async ({ authPage }) => {
     await authPage.page.goto('/projects');
-    
-    // 2. Очищаем куки и localStorage (имитация выхода)
-    await authPage.page.context().clearCookies();
-    await authPage.page.evaluate(() => {
-      localStorage.clear();
-      sessionStorage.clear();
-    });
-    
-    // 3. Переходим на главную
-    await authPage.page.goto('/');
-    
-    // 4. Проверяем, что появилась форма входа (кнопка "Войти" на русском)
-    await expect(
-      authPage.page.getByRole('button', { name: /войти|login/i })
-    ).toBeVisible({ timeout: 15000 });
+    await authPage.projects.logout();
+    await expect(authPage.page.getByRole('button', { name: /войти|login/i })).toBeVisible({ timeout: 15000 });
   });
 
 });

@@ -8,22 +8,28 @@ export const test = base.extend({
     await use(new App(page));
   },
 
-  // API клиент
   api: async ({ playwright }, use) => {
     const request = await playwright.request.newContext({
       baseURL: process.env.BASE_URL || 'https://try.vikunja.io',
     });
-
     const apiService = new AppApi(request);
-
-    // креды из creds.js
     const { username, password } = getCreds();
     await apiService.login({ username, password });
-
     await use(apiService);
     await request.dispose();
   },
 
+  // ГОСТЬ (чистый контекст БЕЗ сохраненной сессии)
+  guestPage: async ({ browser }, use) => {
+    const context = await browser.newContext({
+      storageState: { cookies: [], origins: [] } // <--- Явно пустое состояние
+    });
+    const page = await context.newPage();
+    await use(new App(page));
+    await context.close();
+  },
+
+  // АВТОРИЗОВАННЫЙ (использует сессию из storageState)
   authPage: async ({ page }, use) => {
     await use(new App(page));
   },
