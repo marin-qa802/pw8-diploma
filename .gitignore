@@ -5,18 +5,21 @@ playwright-report/
 blob-report/
 playwright/.cache/
 playwright/.auth/
+tests/extended.spec.js-snapshots
 
 # Allure
 allure-results/
 allure-report/
+.allure
 
 # Env
 .env
 .env.*
 !.env.example
 
-# Coverage
-coverage-output/
+# Секреты авторизации
+.auth/
+creds.json
 
-# OS
-.DS_Store
+# Coverage (старые записи с токенами)
+coverage-output/
