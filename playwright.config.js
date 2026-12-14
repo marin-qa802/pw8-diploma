@@ -36,7 +36,7 @@ export default defineConfig({
         storageState: undefined, 
       },
     },
-    // 2. Проект API (использует токен из .env)
+       // 2. Проект API (использует токен из .env)
     {
       name: 'api',
       testDir: './tests/api',
@@ -47,6 +47,7 @@ export default defineConfig({
           'Content-Type': 'application/json',
         },
       },
+      dependencies: ['setup'], 
     },
     // 3. Проект UI (использует готовую сессию от setup)
     {
