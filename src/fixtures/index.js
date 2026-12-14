@@ -1,13 +1,10 @@
 import { test as base, expect } from '@playwright/test';
-import { App } from '../facade/index.js';
+import { LoginPage, ProjectsPage } from '../pages/index.js';
 import { AppApi } from '../services/index.js';
 import { getCreds } from '../config/creds.js';
 
 export const test = base.extend({
-  app: async ({ page }, use) => {
-    await use(new App(page));
-  },
-
+  // API-клиент
   api: async ({ playwright }, use) => {
     const request = await playwright.request.newContext({
       baseURL: process.env.BASE_URL || 'https://try.vikunja.io',
@@ -19,19 +16,34 @@ export const test = base.extend({
     await request.dispose();
   },
 
-  // ГОСТЬ (чистый контекст БЕЗ сохраненной сессии)
-  guestPage: async ({ browser }, use) => {
+  // ГОСТЬ — LoginPage в чистом контексте (без сохранённой сессии)
+  guestLogin: async ({ browser }, use) => {
     const context = await browser.newContext({
-      storageState: { cookies: [], origins: [] } // <--- Явно пустое состояние
+      storageState: { cookies: [], origins: [] },
     });
     const page = await context.newPage();
-    await use(new App(page));
+    await use(new LoginPage(page));
     await context.close();
   },
 
-  // АВТОРИЗОВАННЫЙ (использует сессию из storageState)
+  // АВТОРИЗОВАННЫЙ — LoginPage (для проверки, что после Logout видна кнопка «Войти»)
+  authLogin: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+
+  // АВТОРИЗОВАННЫЙ — ProjectsPage (для создания проекта/задачи, Logout)
+  authProjects: async ({ page }, use) => {
+    await use(new ProjectsPage(page));
+  },
+
+  // Page для теста Logout (проверка кнопки «Войти» после выхода)
   authPage: async ({ page }, use) => {
-    await use(new App(page));
+    await use(page);
+  },
+
+  // Для auth.setup.js — нужен app.page
+  app: async ({ page }, use) => {
+    await use({ page });
   },
 });
 
