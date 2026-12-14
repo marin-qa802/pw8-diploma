@@ -5,8 +5,10 @@ export class LoginPage {
     this.emailInput = page.locator('#username');
     this.passwordInput = page.locator('input[type="password"]');
     this.loginButton = page.getByRole('button', { name: /войти|login/i });
-    this.errorMessage = page.getByText(/неверное имя|wrong username|invalid|ошибка/i).first();
-  }
+    this.errorMessage = page
+      .locator('.message.danger, [role="alert"], .alert')
+      .or(page.getByText(/неверное имя|wrong username|invalid|ошибка|неверный пароль/i))
+      .first();  }
 
   async open() {
     // Переходим напрямую на страницу логина
