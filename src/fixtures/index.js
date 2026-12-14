@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
-import { App } from '../facade/App.js';
-import { AppApi } from '../services/api.js';
+import { App } from '../facade/index.js';
+import { AppApi } from '../services/index.js';
 import { getCreds } from '../config/creds.js';
 
 export const test = base.extend({

@@ -1,5 +1,4 @@
-import { LoginPage } from '../pages/LoginPage.js';
-import { ProjectsPage } from '../pages/ProjectsPage.js';
+import { LoginPage, ProjectsPage } from '../pages/index.js';
 import { getCreds } from '../config/creds.js';
 
 const tokenCache = { value: null };
