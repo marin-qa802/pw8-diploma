@@ -68,21 +68,26 @@ test.describe('Vikunja API', () => {
     expect(checkAfter.status()).toBe(404);
   });
 
-  test('Обновление названия проекта', async ({ api }) => {
-    // Генерируем старое и новое название через билдер
-    const oldProject = new ProjectBuilder().withTitle('Старое имя').build();
+    test('Обновление названия проекта', async ({ api }) => {
+    // Генерируем старое и новое название через билдер (без withTitle)
+    const oldProject = new ProjectBuilder().build();
+    const newProject = new ProjectBuilder().build();
+
     const projRes = await api.createProject(oldProject);
     const proj = await projRes.json();
-    
-    const newTitle = new ProjectBuilder().withTitle('Новое имя').build().title;
-    const updateRes = await api.updateProject(proj.id, { title: newTitle });
-    
+
+    const updateRes = await api.updateProject(proj.id, { title: newProject.title });
+
     expect(updateRes.status()).toBe(200);
     const updated = await updateRes.json();
-    expect(updated.title).toBe(newTitle); // <--- Сравниваем с данными из билдера
+    expect(updated.title).toBe(newProject.title);
   });
 
-    test('Создание проекта без названия (422)', async ({ api }) => {
+      test('Создание проекта без названия (412)', async ({ api }) => {
     const response = await api.createProject({});
-    expect([400, 412, 422]).toContain(response.status());  });
+    expect(response.status()).toBe(412);
+
+    const body = await response.json();
+    expect(body.message).toContain('Invalid Data');
+  });
 });
