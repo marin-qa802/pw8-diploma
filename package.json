@@ -8,9 +8,7 @@
     "allureFile": "npx allure awesome ./allure-results --single-file",
     "code": "npx playwright codegen",
     "report": "npx playwright show-report",
-    "test": "npx playwright test",
-    "coverage": "npx pw-radar -s https://apichallenges.com/api/docs/openapi-3.1.json -i coverage-output -l ru",
-    "seed": "node scripts/seed-db.js"
+    "test": "npx playwright test"
   },
   "repository": {
     "type": "git",
